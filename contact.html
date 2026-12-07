@@ -29,29 +29,17 @@
 <main id="main">
   <section id="enquiry" style="--bar:var(--theta)">
     <h2>Send a message</h2>
-    <form class="form" action="https://formsubmit.io/f/49639f60-f14e-4f41-b93c-eb4741617e12" method="POST">
+    <form class="form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="0fb0c012-99d6-4d6e-a899-5bf1f19e8854">
+      <input type="hidden" name="subject" value="Website enquiry from stephen8mck.github.io">
+      <input type="hidden" name="redirect" value="https://stephen8mck.github.io/main/thanks.html">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row">
-        <label>Full name<input type="text" name="Full name" required autocomplete="name"></label>
-        <label>Email<input type="email" name="Email" required autocomplete="email"></label>
+        <label>Name<input type="text" name="name" required autocomplete="name"></label>
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
       </div>
-      <label>Topic
-        <select name="Topic" required>
-          <option value="">Choose a topic</option>
-          <option>Research capacity building</option>
-          <option>Publishing and peer review coaching</option>
-          <option>Education content review</option>
-          <option>Nursing advisor</option>
-          <option>Website comments</option>
-          <option>General connection</option>
-          <option>Other</option>
-        </select>
-      </label>
-      <label>Message<textarea name="Message" rows="7" required></textarea></label>
-
-      <!-- Honeypot: bots fill it in, people never see it. Leave it empty. -->
-      <input type="text" name="_formsubmit_id" tabindex="-1" autocomplete="off" hidden>
-
-      <button type="submit" class="send">Send message</button>
+      <label>Message<textarea name="message" rows="7" required></textarea></label>
+      <button type="submit" class="send">Submit form</button>
     </form>
     <p class="note">Your details are used only to reply to this enquiry.</p>
   </section>
