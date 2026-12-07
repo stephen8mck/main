@@ -119,3 +119,14 @@ footer { background: var(--hero); color: #a9a3c8; text-align: center; padding: 1
 .alt { font-size: 1.05rem; margin-top: 1.75rem; }
 
 ul.books li { --c: var(--gamma); }
+
+a.fact { display: block; text-decoration: none; color: #fff; transition: transform .15s, filter .15s; }
+a.fact:hover { transform: translateY(-3px); filter: brightness(1.1); }
+a.fact:focus-visible { outline: 3px solid var(--beta); outline-offset: 3px; }
+.hero .role a { color: #fff; text-decoration-color: #ffffff88; }
+.hero .role a:hover { text-decoration-color: #fff; }
+@media (prefers-reduced-motion: reduce) { a.fact { transition: none; } a.fact:hover { transform: none; } }
+
+.fact span a { color: #fff; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.fact span a:hover { text-decoration-thickness: 2px; }
+.fact span a:focus-visible { outline: 3px solid var(--beta); outline-offset: 2px; border-radius: 2px; }
