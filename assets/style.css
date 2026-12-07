@@ -65,7 +65,7 @@ h2::before { content: ""; width: .9rem; height: 1.7rem; border-radius: .3rem; ba
 h3 { font: 600 1.05rem var(--sans); margin: 1.5rem 0 .3rem; }
 p { max-width: 44rem; margin: 0 0 1rem; }
 #about { --bar: var(--delta); } #research { --bar: var(--theta); } #publications { --bar: var(--alpha); }
-#career { --bar: var(--beta); } #teaching { --bar: var(--gamma); } #funding { --bar: var(--delta); } #contact { --bar: var(--theta); }
+#books { --bar: var(--gamma); } #career { --bar: var(--beta); } #teaching { --bar: var(--gamma); } #funding { --bar: var(--delta); } #contact { --bar: var(--theta); }
 
 .themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.1rem; }
 .theme { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: .9rem; padding: 1.1rem 1.2rem; }
@@ -115,3 +115,7 @@ footer { background: var(--hero); color: #a9a3c8; text-align: center; padding: 1
 .form .send:hover { filter: brightness(1.12); } .form .send:disabled { opacity: .6; cursor: wait; }
 #form-status { margin-top: 1rem; font-weight: 600; } #form-status.ok { color: var(--alpha); } #form-status.err { color: var(--gamma); }
 .note { font: .9rem var(--sans); color: var(--muted); }
+
+.alt { font-size: 1.05rem; margin-top: 1.75rem; }
+
+ul.books li { --c: var(--gamma); }
