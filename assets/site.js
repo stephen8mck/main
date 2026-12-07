@@ -25,7 +25,7 @@ const SCHOLAR = {
 // Publication theme filter
 (function () {
   const chips = document.querySelectorAll(".chips button");
-  const items = document.querySelectorAll("ul.pubs li");
+  const items = document.querySelectorAll("#publications ul.pubs:not(.books) li");
   chips.forEach(function (b) {
     b.addEventListener("click", function () {
       chips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
