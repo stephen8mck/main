@@ -33,8 +33,8 @@ header.nav { position: sticky; top: 0; z-index: 5; background: var(--hero); colo
 .hero-in { max-width: 66rem; margin: 0 auto; }
 .hero h1 { font-size: clamp(2.8rem, 8vw, 5.4rem); line-height: 1; letter-spacing: -.025em; font-weight: 500; margin: 0 0 1rem; }
 .hero .role { font: 1.2rem/1.5 var(--sans); color: #d9d4f7; max-width: 40rem; margin: 0 0 .5rem; }
-.hero .creds { font: .95rem var(--sans); color: #a9a3c8; margin: 0 0 1.5rem; }
-.links { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem; font-family: var(--sans); }
+.hero .creds { font: .95rem/1.5 var(--sans); color: #a9a3c8; margin: 0 0 .9rem; max-width: 40rem; }
+.links { margin-top: 1.4rem !important; display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem; font-family: var(--sans); }
 .links a { color: #fff; text-decoration: none; border: 1.5px solid #ffffff55; padding: .4rem 1rem; border-radius: 2rem; font-size: .95rem; }
 .links a:hover { background: #ffffff1f; border-color: #fff; }
 .links a.pri { background: var(--beta); border-color: var(--beta); color: #1a1534; font-weight: 600; }
@@ -94,3 +94,11 @@ dl.roles dt { font: 600 .92rem var(--sans); color: var(--delta); padding-top: .1
 .contact a.btn { display: inline-block; font-family: var(--sans); background: var(--delta); color: #fff; text-decoration: none; padding: .6rem 1.3rem; border-radius: 2rem; margin: 0 .5rem .6rem 0; }
 .contact a.btn:hover { filter: brightness(1.12); }
 footer { background: var(--hero); color: #a9a3c8; text-align: center; padding: 1.75rem 1rem; font: .9rem var(--sans); }
+
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap-reverse; }
+.hero-text { flex: 1 1 24rem; min-width: 0; }
+.portrait { flex: 0 0 auto; width: clamp(8rem, 24vw, 16rem); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 30%;
+  border: 6px solid var(--hero);
+  box-shadow: 0 0 0 3px #6a42d6aa, 0 0 28px 8px #6a42d655, 0 0 60px 18px #0b93a833;
+  background: radial-gradient(circle at 50% 35%, #efeafd 0%, #cfc4f5 70%, #b7a9ee 100%); }
+@media (max-width: 40rem) { .hero-top { justify-content: flex-start; } }
