@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Survey | Stephen McKeever</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-inner">
+  <strong><a href="index.html" style="color:inherit;text-decoration:none">Stephen McKeever</a></strong>
+  <nav aria-label="Sections"><a href="index.html">Home</a></nav>
+</div></header>
+
+<div class="hero"><div class="hero-in" style="padding-bottom:2rem">
+  <h1>Survey</h1>
+  <p class="role">Four quick questions. It takes about a minute.</p>
+  <svg class="eeg" viewBox="0 0 1200 60" role="img" aria-label="Stylised colourful trace" style="margin-top:1rem">
+    <path class="c1" d="M0,30 C40,30 50,8 90,8 S140,52 180,52 S230,14 270,14 S330,46 370,46 S420,24 460,24 S520,40 560,40 S700,30 1200,30"/>
+    <path class="c4" d="M0,36 C30,36 40,18 70,18 S120,50 160,50 S210,22 250,22 S310,48 350,48 S400,28 440,28 S500,42 540,42 S700,36 1200,36"/>
+  </svg>
+</div></div>
+
+<main id="main">
+  <section id="survey" style="--bar:var(--gamma)">
+    <h2>Your answers</h2>
+    <form id="survey-form" class="form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="0fb0c012-99d6-4d6e-a899-5bf1f19e8854">
+      <input type="hidden" name="subject" value="Survey response: Christmas wishes">
+      <input type="hidden" name="from_name" value="Website survey">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row">
+        <label>Name<input type="text" name="Name" required autocomplete="name"></label>
+        <label>Age<input type="number" name="Age" required min="0" max="120" inputmode="numeric"></label>
+      </div>
+      <label>Favourite colour<input type="text" name="Favourite colour" required></label>
+      <label>What would you like for Christmas?<textarea name="Christmas wish" rows="5" required></textarea></label>
+      <button type="submit" class="send">Send my answers</button>
+      <p id="survey-status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="note">Your answers go to Stephen only.</p>
+  </section>
+</main>
+<footer>&copy; <span id="yr">2026</span> Stephen McKeever</footer>
+<script>
+(function () {
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  var f = document.getElementById("survey-form"), s = document.getElementById("survey-status");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = f.querySelector(".send"); btn.disabled = true; s.className = ""; s.textContent = "Sending...";
+    var data = {}; new FormData(f).forEach(function (v, k) { data[k] = v; });
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data)
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.success) { f.reset(); s.className = "ok"; s.textContent = "Thank you! Your answers have been sent. Merry Christmas!"; }
+      else { throw new Error(d.message || "failed"); }
+    }).catch(function () {
+      s.className = "err"; s.innerHTML = 'Sorry, that did not send. Please email your answers to <a href="mailto:stephen_mckeever@yahoo.com">stephen_mckeever@yahoo.com</a>.';
+    }).then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
