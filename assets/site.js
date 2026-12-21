@@ -1,7 +1,7 @@
 // Google Scholar metrics. Copy values from your profile table (All column),
 // then commit. Leave as null to keep this block hidden.
 const SCHOLAR = {
-  citations: 604,
+  citations: 605,
   hIndex: 14,
   i10Index: 18,
   asOf: "December 2026"
